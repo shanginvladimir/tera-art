@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ekaterina Shangina – Künstlerin &amp; Kunstlehrerin in Leipzig</title>
-    <meta name="description" content="Portfolio von Ekaterina Shangina: Malerei, die Builderserie und Kunstunterricht für Kinder und Jugendliche in Leipzig – vor Ort und online.">
+    <meta name="description" id="metaDescription" content="Portfolio von Ekaterina Shangina: Malerei und Kunstunterricht für Kinder und Jugendliche in Leipzig – vor Ort und online.">
     <link rel="canonical" href="https://tera-art.de/">
     <meta name="theme-color" content="#faf7f2">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tera-art.de/">
-    <meta property="og:title" content="Ekaterina Shangina – Künstlerin &amp; Kunstlehrerin in Leipzig">
-    <meta property="og:description" content="Malerei, die Builderserie und Kunstunterricht für Kinder und Jugendliche in Leipzig – vor Ort und online.">
+    <meta property="og:title" id="ogTitle" content="Ekaterina Shangina – Künstlerin &amp; Kunstlehrerin in Leipzig">
+    <meta property="og:description" id="ogDescription" content="Malerei und Kunstunterricht für Kinder und Jugendliche in Leipzig – vor Ort und online.">
     <meta property="og:image" content="https://tera-art.de/images/main.jpg">
     <meta name="twitter:card" content="summary">
 
@@ -235,6 +235,33 @@
         }
         .site-header.is-open .menu-toggle span:first-child { transform: translateY(3.75px) rotate(45deg); }
         .site-header.is-open .menu-toggle span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+        .header-end {
+            display: flex;
+            align-items: center;
+            gap: clamp(1rem, 2.2vw, 1.9rem);
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            flex: 0 0 auto;
+            gap: 0.1rem;
+        }
+        .lang-btn {
+            padding: 0.4rem 0.35rem;
+            border-bottom: 1px solid transparent;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            transition: color 0.25s, border-color 0.25s;
+        }
+        .lang-btn:hover { color: var(--ink); }
+        .lang-btn[aria-pressed="true"] {
+            color: var(--ink);
+            border-bottom-color: var(--accent);
+        }
 
         /* ===== Hero ===== */
         .hero {
@@ -782,6 +809,19 @@
 
             .brand-sub { display: none; }
 
+            .header-inner { gap: 0.5rem; }
+            .header-end { gap: 0.35rem; }
+            .lang-switch { gap: 0; }
+            .lang-btn {
+                display: inline-grid;
+                place-items: center;
+                min-width: 30px;
+                min-height: 44px;
+                padding: 0 0.2rem;
+                font-size: 0.7rem;
+                letter-spacing: 0.04em;
+            }
+
             .menu-toggle { display: flex; }
 
             .nav-links {
@@ -873,6 +913,10 @@
             .lightbox__nav.next { right: 0.5rem; }
         }
 
+        @media (max-width: 400px) {
+            .brand-name { font-size: 1.15rem; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after {
@@ -885,29 +929,37 @@
 </head>
 
 <body>
-    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Zum Inhalt springen</a>
 
     <header class="site-header" id="siteHeader">
         <div class="container header-inner">
-            <a class="brand" href="#home" aria-label="Ekaterina Shangina – Startseite">
+            <a class="brand" href="#home" aria-label="Ekaterina Shangina – Startseite" data-i18n-aria-label="brand.ariaLabel">
                 <span class="brand-name">Ekaterina Shangina</span>
-                <span class="brand-sub">Künstlerin &amp; Kunstlehrerin</span>
+                <span class="brand-sub" data-i18n="brand.sub">Künstlerin &amp; Kunstlehrerin</span>
             </a>
 
-            <nav aria-label="Hauptnavigation">
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#works">Werke</a></li>
-                    <li><a href="#about">Über mich</a></li>
-                    <li><a href="#teaching">Unterricht</a></li>
-                    <li><a href="#exhibitions">Ausstellungen</a></li>
-                    <li><a class="nav-cta" href="#contact">Kontakt</a></li>
-                </ul>
-            </nav>
+            <div class="header-end">
+                <nav aria-label="Hauptnavigation" data-i18n-aria-label="nav.label">
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="#works" data-i18n="nav.works">Werke</a></li>
+                        <li><a href="#about" data-i18n="nav.about">Über mich</a></li>
+                        <li><a href="#teaching" data-i18n="nav.teaching">Unterricht</a></li>
+                        <li><a href="#exhibitions" data-i18n="nav.exhibitions">Ausstellungen</a></li>
+                        <li><a class="nav-cta" href="#contact" data-i18n="nav.contact">Kontakt</a></li>
+                    </ul>
+                </nav>
 
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menü öffnen">
-                <span></span>
-                <span></span>
-            </button>
+                <div class="lang-switch" role="group" aria-label="Sprache" data-i18n-aria-label="lang.label">
+                    <button class="lang-btn" type="button" data-lang-option="de" aria-label="Deutsch" aria-pressed="true">DE</button>
+                    <button class="lang-btn" type="button" data-lang-option="en" aria-label="English" aria-pressed="false">EN</button>
+                    <button class="lang-btn" type="button" data-lang-option="ru" aria-label="Русский" aria-pressed="false">RU</button>
+                </div>
+
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menü öffnen">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -916,21 +968,21 @@
         <section class="hero" id="home">
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <p class="eyebrow">Künstlerin &amp; Kunstlehrerin · Leipzig</p>
+                    <p class="eyebrow" data-i18n="hero.eyebrow">Künstlerin &amp; Kunstlehrerin · Leipzig</p>
                     <h1 class="hero-title">Ekaterina<br><em>Shangina</em></h1>
-                    <p class="hero-lead">
+                    <p class="hero-lead" data-i18n="hero.lead">
                         Freischaffende Künstlerin und Kunstlehrerin in Leipzig.
                         Malerei in Öl, Acryl, Aquarell und Gouache – und Kunstunterricht,
                         der Kindern und Jugendlichen Raum für eigene Ideen gibt.
                     </p>
                     <div class="hero-actions">
-                        <a class="btn-solid" href="#works">Werke ansehen</a>
-                        <a class="link-arrow" href="#teaching">Unterricht entdecken <span aria-hidden="true">→</span></a>
+                        <a class="btn-solid" href="#works" data-i18n="hero.cta1">Werke ansehen</a>
+                        <a class="link-arrow" href="#teaching"><span data-i18n="hero.cta2">Unterricht entdecken</span> <span aria-hidden="true">→</span></a>
                     </div>
                 </div>
 
                 <figure class="hero-figure">
-                    <img src="images/main2.jpeg" alt="Porträt von Ekaterina Shangina" fetchpriority="high">
+                    <img src="images/main2.jpeg" alt="Porträt von Ekaterina Shangina" data-i18n-alt="hero.imgAlt" fetchpriority="high">
                 </figure>
             </div>
         </section>
@@ -939,17 +991,17 @@
         <section class="section" id="works" aria-labelledby="works-title">
             <div class="container">
                 <div class="section-head">
-                    <p class="eyebrow">Malerei · Serie</p>
-                    <h2 id="works-title">Builderserie</h2>
-                    <p class="section-sub">„Einfach über das Wesentliche“</p>
+                    <p class="eyebrow" data-i18n="works.eyebrow">Malerei</p>
+                    <h2 id="works-title" data-i18n="works.title">Bilderserie</h2>
+                    <p class="section-sub" data-i18n="works.sub">„Einfach über das Wesentliche“</p>
 
                     <div class="prose-cols">
-                        <p>
+                        <p data-i18n="works.p1">
                             In dieser Bilderserie wollte ich ein Gefühl von Ruhe, Sicherheit
                             und Geborgenheit vermitteln – genau jenen inneren Frieden,
                             nach dem sich die Seele so sehr sehnt.
                         </p>
-                        <p>
+                        <p data-i18n="works.p2">
                             In den schlichten Formen verbirgt sich die monumentale Präsenz
                             unsichtbarer Kräfte, die uns jeden Tag begleiten. Und Gebete sind
                             wie Vögel in die Bildmotive verwoben: Leicht und unaufhaltsam
@@ -960,7 +1012,7 @@
                     </div>
                 </div>
 
-                <div class="gallery" folder="my-works" show-caption data-alt="Gemälde aus der Builderserie von Ekaterina Shangina"></div>
+                <div class="gallery" folder="my-works" show-caption data-alt="Gemälde aus der Bilderserie von Ekaterina Shangina" data-alt-key="works.galleryAlt"></div>
             </div>
         </section>
 
@@ -968,28 +1020,28 @@
         <section class="section section--tint" id="about" aria-labelledby="about-title">
             <div class="container about-grid">
                 <figure class="about-figure">
-                    <img src="images/main3.jpeg" alt="Ekaterina Shangina beim Pleinair-Malen in der Natur" loading="lazy" decoding="async">
-                    <figcaption>Pleinair-Malen vor den Toren Leipzigs</figcaption>
+                    <img src="images/main3.jpeg" alt="Ekaterina Shangina beim Pleinair-Malen in der Natur" data-i18n-alt="about.imgAlt" loading="lazy" decoding="async">
+                    <figcaption data-i18n="about.figcaption">Pleinair-Malen vor den Toren Leipzigs</figcaption>
                 </figure>
 
                 <div class="about-body">
-                    <p class="eyebrow">Über mich</p>
-                    <h2 id="about-title">Ein wenig<br><em>über mich</em></h2>
+                    <p class="eyebrow" data-i18n="about.eyebrow">Über mich</p>
+                    <h2 id="about-title" data-i18n="about.title">Ein wenig<br><em>über mich</em></h2>
 
-                    <blockquote class="quote">„Wenn du nicht weiterweißt – zeichne!“</blockquote>
+                    <blockquote class="quote" data-i18n="about.quote">„Wenn du nicht weiterweißt – zeichne!“</blockquote>
 
-                    <p>
+                    <p data-i18n="about.p1">
                         Genau das hat mir geholfen und hilft mir bis heute, mit Schwierigkeiten
                         umzugehen.
                     </p>
-                    <p>
+                    <p data-i18n="about.p2">
                         Seit 2018 nehme ich jährlich an der Nacht der Kunst Leipzig und an
                         Wohltätigkeitsveranstaltungen teil; ein Großteil meiner Bilder befindet
                         sich in Privatsammlungen. Ich male mit Öl, Acryl, Aquarell, Gouache und
                         grafischen Materialien und praktiziere Pleinair-Malen und Skizzieren
                         nach der Natur.
                     </p>
-                    <p>
+                    <p data-i18n="about.p3">
                         Meine Leidenschaft für die Arbeit mit jungen Menschen habe ich seit 2021
                         als ehrenamtliche Lehrerin beim Jugendverein IUVENTUS entdeckt und
                         vertieft. Da mir diese Tätigkeit so viel Freude bereitete, entschloss ich
@@ -1002,19 +1054,19 @@
                     <dl class="facts">
                         <div class="fact">
                             <dt>2018</dt>
-                            <dd>Erste Teilnahme an der Nacht der Kunst Leipzig</dd>
+                            <dd data-i18n="about.fact2018">Erste Teilnahme an der Nacht der Kunst Leipzig</dd>
                         </div>
                         <div class="fact">
                             <dt>2021</dt>
-                            <dd>Ehrenamtliche Kunstlehrerin beim Jugendverein IUVENTUS</dd>
+                            <dd data-i18n="about.fact2021">Ehrenamtliche Kunstlehrerin beim Jugendverein IUVENTUS</dd>
                         </div>
                         <div class="fact">
                             <dt>2024</dt>
-                            <dd>Selbstständige Künstlerin und Kunstlehrerin</dd>
+                            <dd data-i18n="about.fact2024">Selbstständige Künstlerin und Kunstlehrerin</dd>
                         </div>
                         <div class="fact">
-                            <dt>Heute</dt>
-                            <dd>Eigene Kurse vor Ort und online, Mitglied im Verband für kreatives Kinderschaffen</dd>
+                            <dt data-i18n="about.today">Heute</dt>
+                            <dd data-i18n="about.factToday">Eigene Kurse vor Ort und online, Mitglied im Verband für kreatives Kinderschaffen</dd>
                         </div>
                     </dl>
                 </div>
@@ -1025,25 +1077,25 @@
         <section class="section" id="teaching" aria-labelledby="teaching-title">
             <div class="container">
                 <div class="section-head">
-                    <p class="eyebrow">Kunstunterricht</p>
-                    <h2 id="teaching-title">Mein Unterricht</h2>
+                    <p class="eyebrow" data-i18n="teaching.eyebrow">Kunstunterricht</p>
+                    <h2 id="teaching-title" data-i18n="teaching.title">Mein Unterricht</h2>
                 </div>
 
                 <div class="teaching-intro">
-                    <p class="teaching-lead">
+                    <p class="teaching-lead" data-i18n="teaching.lead">
                         In meinem Zeichenunterricht versuche ich, den Kindern die Themen so zu
                         vermitteln, dass jedes Kind sein eigenes, individuelles Werk erschafft –
                         ganz ohne starre Schritt-für-Schritt-Anleitungen, außer in den Momenten,
                         in denen ich eine bestimmte Technik zeigen möchte.
                     </p>
                     <div class="teaching-body">
-                        <p>
+                        <p data-i18n="teaching.p1">
                             Seit 2021 bin ich als Kunstlehrerin tätig – zunächst ehrenamtlich beim
                             Jugendverein IUVENTUS, seit 2024 freiberuflich. Ich unterrichte eigene
                             private Gruppen vor Ort sowie Online-Kurse und bin Mitglied in einem
                             Verband für kreatives Kinderschaffen.
                         </p>
-                        <p>
+                        <p data-i18n="teaching.p2">
                             Außerdem organisiere ich Kunst-Exkursionen und Outdoor-Events: zum
                             Beispiel Sketching-Treffen im Museum, im Botanischen Garten, beim
                             Pleinair-Malen oder beim Zeichnen nach der Natur an den schönsten
@@ -1054,34 +1106,34 @@
 
                 <div class="gallery-block">
                     <div class="subhead">
-                        <h3>Arbeiten der Schüler</h3>
-                        <p>Im Rahmen verschiedener Workshops und Meisterklassen.</p>
+                        <h3 data-i18n="teaching.students.title">Arbeiten der Schüler</h3>
+                        <p data-i18n="teaching.students.desc">Im Rahmen verschiedener Workshops und Meisterklassen.</p>
                     </div>
-                    <div class="gallery" folder="student-works" data-alt="Arbeit aus dem Kunstunterricht"></div>
+                    <div class="gallery" folder="student-works" data-alt="Arbeit aus dem Kunstunterricht" data-alt-key="teaching.students.alt"></div>
                 </div>
 
                 <div class="gallery-block">
                     <div class="subhead">
-                        <h3>Projekte &amp; Exkursionen</h3>
-                        <p>Sketching-Treffen, Kinderausstellungen und gemeinsames Arbeiten vor der Natur.</p>
+                        <h3 data-i18n="teaching.projects.title">Projekte &amp; Exkursionen</h3>
+                        <p data-i18n="teaching.projects.desc">Sketching-Treffen, Kinderausstellungen und gemeinsames Arbeiten vor der Natur.</p>
                     </div>
-                    <div class="gallery" folder="projects" show-caption data-alt="Eindruck von einem Projekt oder einer Exkursion"></div>
+                    <div class="gallery" folder="projects" show-caption data-alt="Eindruck von einem Projekt oder einer Exkursion" data-alt-key="teaching.projects.alt"></div>
                 </div>
 
                 <div class="gallery-block">
                     <div class="subhead">
-                        <h3>Online-Unterricht</h3>
-                        <p>Gemeinsam kreativ – auch außerhalb des Ateliers.</p>
+                        <h3 data-i18n="teaching.online.title">Online-Unterricht</h3>
+                        <p data-i18n="teaching.online.desc">Gemeinsam kreativ – auch außerhalb des Ateliers.</p>
                     </div>
-                    <div class="gallery" folder="online-lessons" data-alt="Eindruck aus dem Online-Unterricht"></div>
+                    <div class="gallery" folder="online-lessons" data-alt="Eindruck aus dem Online-Unterricht" data-alt-key="teaching.online.alt"></div>
                 </div>
 
                 <div class="gallery-block">
                     <div class="subhead">
-                        <h3>Meine Schüler</h3>
-                        <p>Einblicke in unsere Kurse in Leipzig.</p>
+                        <h3 data-i18n="teaching.pupils.title">Meine Schüler</h3>
+                        <p data-i18n="teaching.pupils.desc">Einblicke in unsere Kurse in Leipzig.</p>
                     </div>
-                    <div class="gallery" folder="students" data-alt="Schülerinnen und Schüler im Kunstunterricht"></div>
+                    <div class="gallery" folder="students" data-alt="Schülerinnen und Schüler im Kunstunterricht" data-alt-key="teaching.pupils.alt"></div>
                 </div>
             </div>
         </section>
@@ -1090,16 +1142,16 @@
         <section class="section section--tint" id="exhibitions" aria-labelledby="exhibitions-title">
             <div class="container">
                 <div class="section-head">
-                    <p class="eyebrow">Ausstellungen</p>
-                    <h2 id="exhibitions-title">Ausstellungen<br><em>und Veranstaltungen</em></h2>
+                    <p class="eyebrow" data-i18n="exhibitions.eyebrow">Ausstellungen</p>
+                    <h2 id="exhibitions-title" data-i18n="exhibitions.title">Ausstellungen<br><em>und Veranstaltungen</em></h2>
                 </div>
 
                 <ol class="exhibitions-list">
                     <li>
                         <span class="year">2025</span>
                         <div>
-                            <h3>Wohltätigkeitsausstellung „Von Herz zu Herz“</h3>
-                            <p>
+                            <h3 data-i18n="exhibitions.ex1.title">Wohltätigkeitsausstellung „Von Herz zu Herz“</h3>
+                            <p data-i18n="exhibitions.ex1.desc">
                                 Ein Teil des Verkaufserlöses der Bilder wird zur Unterstützung
                                 krebskranker Kinder gespendet. Ich nehme seit 2018 jährlich teil.
                             </p>
@@ -1108,8 +1160,8 @@
                     <li>
                         <span class="year">2024</span>
                         <div>
-                            <h3>Nacht der Kunst, Leipzig</h3>
-                            <p>
+                            <h3 data-i18n="exhibitions.ex2.title">Nacht der Kunst, Leipzig</h3>
+                            <p data-i18n="exhibitions.ex2.desc">
                                 Die Ausstellung fand in einer alten katholischen Kirche in Leipzig
                                 statt. Ich nehme seit 2018 jedes Jahr an der Nacht der Kunst teil.
                             </p>
@@ -1123,18 +1175,18 @@
         <section class="section" id="contact" aria-labelledby="contact-title">
             <div class="container contact-grid">
                 <div class="contact-copy">
-                    <p class="eyebrow">Kontakt</p>
-                    <h2 id="contact-title">Ich freue mich<br><em>auf Ihre Nachricht.</em></h2>
-                    <p class="contact-note">
+                    <p class="eyebrow" data-i18n="contact.eyebrow">Kontakt</p>
+                    <h2 id="contact-title" data-i18n="contact.title">Ich freue mich<br><em>auf Ihre Nachricht.</em></h2>
+                    <p class="contact-note" data-i18n="contact.note">
                         Sie interessieren sich für ein Bild, einen Kurs oder eine Zusammenarbeit?
                         Schreiben Sie mir gern.
                     </p>
-                    <p class="contact-place">Leipzig, Deutschland</p>
+                    <p class="contact-place" data-i18n="contact.place">Leipzig, Deutschland</p>
                 </div>
 
                 <div class="contact-links">
                     <a class="contact-link" href="mailto:shanginaes@gmail.com">
-                        <span class="label">E-Mail</span>
+                        <span class="label" data-i18n="contact.email">E-Mail</span>
                         <span class="value">shanginaes@gmail.com</span>
                         <span class="arrow" aria-hidden="true">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -1156,15 +1208,15 @@
         <div class="container footer-inner">
             <div class="brand">
                 <span class="brand-name">Ekaterina Shangina</span>
-                <span class="brand-sub">Künstlerin &amp; Kunstlehrerin · Leipzig</span>
+                <span class="brand-sub" data-i18n="footer.sub">Künstlerin &amp; Kunstlehrerin · Leipzig</span>
             </div>
 
-            <nav class="footer-nav" aria-label="Fußzeile">
-                <a href="#works">Werke</a>
-                <a href="#about">Über mich</a>
-                <a href="#teaching">Unterricht</a>
-                <a href="#exhibitions">Ausstellungen</a>
-                <a href="#contact">Kontakt</a>
+            <nav class="footer-nav" aria-label="Fußzeile" data-i18n-aria-label="footer.navLabel">
+                <a href="#works" data-i18n="nav.works">Werke</a>
+                <a href="#about" data-i18n="nav.about">Über mich</a>
+                <a href="#teaching" data-i18n="nav.teaching">Unterricht</a>
+                <a href="#exhibitions" data-i18n="nav.exhibitions">Ausstellungen</a>
+                <a href="#contact" data-i18n="nav.contact">Kontakt</a>
             </nav>
 
             <p class="copyright">© <span id="year">2026</span> Ekaterina Shangina</p>
@@ -1172,12 +1224,12 @@
     </footer>
 
     <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildergalerie" aria-hidden="true">
-        <button class="lightbox__close" type="button" aria-label="Schließen">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildergalerie" data-i18n-aria-label="lightbox.dialogLabel" aria-hidden="true">
+        <button class="lightbox__close" type="button" aria-label="Schließen" data-i18n-aria-label="lightbox.close">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
 
-        <button class="lightbox__nav prev" type="button" aria-label="Vorheriges Bild">
+        <button class="lightbox__nav prev" type="button" aria-label="Vorheriges Bild" data-i18n-aria-label="lightbox.prev">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
 
@@ -1186,7 +1238,7 @@
             <figcaption class="lightbox__caption"></figcaption>
         </figure>
 
-        <button class="lightbox__nav next" type="button" aria-label="Nächstes Bild">
+        <button class="lightbox__nav next" type="button" aria-label="Nächstes Bild" data-i18n-aria-label="lightbox.next">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
         </button>
 
@@ -1202,11 +1254,317 @@
             const navLinks = document.getElementById('navLinks');
             const mainEl = document.querySelector('main');
 
+            /* ---------- Languages ---------- */
+            const LANG_KEY = 'tera-art-lang';
+
+            const I18N = {
+                de: {
+                    'meta.title': 'Ekaterina Shangina – Künstlerin & Kunstlehrerin in Leipzig',
+                    'meta.description': 'Portfolio von Ekaterina Shangina: Malerei und Kunstunterricht für Kinder und Jugendliche in Leipzig – vor Ort und online.',
+                    'og.title': 'Ekaterina Shangina – Künstlerin & Kunstlehrerin in Leipzig',
+                    'og.description': 'Malerei und Kunstunterricht für Kinder und Jugendliche in Leipzig – vor Ort und online.',
+                    'skip': 'Zum Inhalt springen',
+                    'brand.ariaLabel': 'Ekaterina Shangina – Startseite',
+                    'brand.sub': 'Künstlerin & Kunstlehrerin',
+                    'nav.label': 'Hauptnavigation',
+                    'nav.works': 'Werke',
+                    'nav.about': 'Über mich',
+                    'nav.teaching': 'Unterricht',
+                    'nav.exhibitions': 'Ausstellungen',
+                    'nav.contact': 'Kontakt',
+                    'menu.open': 'Menü öffnen',
+                    'menu.close': 'Menü schließen',
+                    'lang.label': 'Sprache',
+                    'hero.eyebrow': 'Künstlerin & Kunstlehrerin · Leipzig',
+                    'hero.lead': 'Freischaffende Künstlerin und Kunstlehrerin in Leipzig. Malerei in Öl, Acryl, Aquarell und Gouache – und Kunstunterricht, der Kindern und Jugendlichen Raum für eigene Ideen gibt.',
+                    'hero.cta1': 'Werke ansehen',
+                    'hero.cta2': 'Unterricht entdecken',
+                    'hero.imgAlt': 'Porträt von Ekaterina Shangina',
+                    'works.eyebrow': 'Malerei',
+                    'works.title': 'Bilderserie',
+                    'works.sub': '„Einfach über das Wesentliche“',
+                    'works.p1': 'In dieser Bilderserie wollte ich ein Gefühl von Ruhe, Sicherheit und Geborgenheit vermitteln – genau jenen inneren Frieden, nach dem sich die Seele so sehr sehnt.',
+                    'works.p2': 'In den schlichten Formen verbirgt sich die monumentale Präsenz unsichtbarer Kräfte, die uns jeden Tag begleiten. Und Gebete sind wie Vögel in die Bildmotive verwoben: Leicht und unaufhaltsam steigen sie empor und erinnern uns daran, dass die Hinwendung zum Höheren keine Stille der Leere ist, sondern eine lebendige, aufrichtige Begegnung im Gespräch.',
+                    'works.galleryAlt': 'Gemälde aus der Bilderserie von Ekaterina Shangina',
+                    'about.imgAlt': 'Ekaterina Shangina beim Pleinair-Malen in der Natur',
+                    'about.figcaption': 'Pleinair-Malen vor den Toren Leipzigs',
+                    'about.eyebrow': 'Über mich',
+                    'about.title': 'Ein wenig<br><em>über mich</em>',
+                    'about.quote': '„Wenn du nicht weiterweißt – zeichne!“',
+                    'about.p1': 'Genau das hat mir geholfen und hilft mir bis heute, mit Schwierigkeiten umzugehen.',
+                    'about.p2': 'Seit 2018 nehme ich jährlich an der Nacht der Kunst Leipzig und an Wohltätigkeitsveranstaltungen teil; ein Großteil meiner Bilder befindet sich in Privatsammlungen. Ich male mit Öl, Acryl, Aquarell, Gouache und grafischen Materialien und praktiziere Pleinair-Malen und Skizzieren nach der Natur.',
+                    'about.p3': 'Meine Leidenschaft für die Arbeit mit jungen Menschen habe ich seit 2021 als ehrenamtliche Lehrerin beim Jugendverein IUVENTUS entdeckt und vertieft. Da mir diese Tätigkeit so viel Freude bereitete, entschloss ich mich 2024, meine künstlerische Expertise und meine pädagogische Begeisterung zum Beruf zu machen und mich als selbstständige Künstlerin und Kunstlehrerin zu registrieren. Seither unterrichte ich mit großer Freude eigene private Gruppen sowie Online-Kurse.',
+                    'about.fact2018': 'Erste Teilnahme an der Nacht der Kunst Leipzig',
+                    'about.fact2021': 'Ehrenamtliche Kunstlehrerin beim Jugendverein IUVENTUS',
+                    'about.fact2024': 'Selbstständige Künstlerin und Kunstlehrerin',
+                    'about.today': 'Heute',
+                    'about.factToday': 'Eigene Kurse vor Ort und online, Mitglied im Verband für kreatives Kinderschaffen',
+                    'teaching.eyebrow': 'Kunstunterricht',
+                    'teaching.title': 'Mein Unterricht',
+                    'teaching.lead': 'In meinem Zeichenunterricht versuche ich, den Kindern die Themen so zu vermitteln, dass jedes Kind sein eigenes, individuelles Werk erschafft – ganz ohne starre Schritt-für-Schritt-Anleitungen, außer in den Momenten, in denen ich eine bestimmte Technik zeigen möchte.',
+                    'teaching.p1': 'Seit 2021 bin ich als Kunstlehrerin tätig – zunächst ehrenamtlich beim Jugendverein IUVENTUS, seit 2024 freiberuflich. Ich unterrichte eigene private Gruppen vor Ort sowie Online-Kurse und bin Mitglied in einem Verband für kreatives Kinderschaffen.',
+                    'teaching.p2': 'Außerdem organisiere ich Kunst-Exkursionen und Outdoor-Events: zum Beispiel Sketching-Treffen im Museum, im Botanischen Garten, beim Pleinair-Malen oder beim Zeichnen nach der Natur an den schönsten Orten unserer Stadt.',
+                    'teaching.students.title': 'Arbeiten der Schüler',
+                    'teaching.students.desc': 'Im Rahmen verschiedener Workshops und Meisterklassen.',
+                    'teaching.students.alt': 'Arbeit aus dem Kunstunterricht',
+                    'teaching.projects.title': 'Projekte & Exkursionen',
+                    'teaching.projects.desc': 'Sketching-Treffen, Kinderausstellungen und gemeinsames Arbeiten vor der Natur.',
+                    'teaching.projects.alt': 'Eindruck von einem Projekt oder einer Exkursion',
+                    'teaching.online.title': 'Online-Unterricht',
+                    'teaching.online.desc': 'Gemeinsam kreativ – auch außerhalb des Ateliers.',
+                    'teaching.online.alt': 'Eindruck aus dem Online-Unterricht',
+                    'teaching.pupils.title': 'Meine Schüler',
+                    'teaching.pupils.desc': 'Einblicke in unsere Kurse in Leipzig.',
+                    'teaching.pupils.alt': 'Schülerinnen und Schüler im Kunstunterricht',
+                    'exhibitions.eyebrow': 'Ausstellungen',
+                    'exhibitions.title': 'Ausstellungen<br><em>und Veranstaltungen</em>',
+                    'exhibitions.ex1.title': 'Wohltätigkeitsausstellung „Von Herz zu Herz“',
+                    'exhibitions.ex1.desc': 'Ein Teil des Verkaufserlöses der Bilder wird zur Unterstützung krebskranker Kinder gespendet. Ich nehme seit 2018 jährlich teil.',
+                    'exhibitions.ex2.title': 'Nacht der Kunst, Leipzig',
+                    'exhibitions.ex2.desc': 'Die Ausstellung fand in einer alten katholischen Kirche in Leipzig statt. Ich nehme seit 2018 jedes Jahr an der Nacht der Kunst teil.',
+                    'contact.eyebrow': 'Kontakt',
+                    'contact.title': 'Ich freue mich<br><em>auf Ihre Nachricht.</em>',
+                    'contact.note': 'Sie interessieren sich für ein Bild, einen Kurs oder eine Zusammenarbeit? Schreiben Sie mir gern.',
+                    'contact.place': 'Leipzig, Deutschland',
+                    'contact.email': 'E-Mail',
+                    'footer.sub': 'Künstlerin & Kunstlehrerin · Leipzig',
+                    'footer.navLabel': 'Fußzeile',
+                    'lightbox.dialogLabel': 'Bildergalerie',
+                    'lightbox.close': 'Schließen',
+                    'lightbox.prev': 'Vorheriges Bild',
+                    'lightbox.next': 'Nächstes Bild',
+                    'lightbox.image': 'Bild',
+                    'gallery.altFallback': 'Foto aus der Galerie',
+                    'gallery.zoom': 'Bild vergrößern',
+                    'gallery.more': 'Weitere Bilder anzeigen ({n})',
+                    'gallery.error': 'Die Galerie konnte nicht geladen werden.'
+                },
+
+                en: {
+                    'meta.title': 'Ekaterina Shangina – Artist & Art Teacher in Leipzig',
+                    'meta.description': 'Portfolio of Ekaterina Shangina: paintings and art lessons for children and young people in Leipzig – on site and online.',
+                    'og.title': 'Ekaterina Shangina – Artist & Art Teacher in Leipzig',
+                    'og.description': 'Paintings and art lessons for children and young people in Leipzig – on site and online.',
+                    'skip': 'Skip to content',
+                    'brand.ariaLabel': 'Ekaterina Shangina – Home',
+                    'brand.sub': 'Artist & Art Teacher',
+                    'nav.label': 'Main navigation',
+                    'nav.works': 'Works',
+                    'nav.about': 'About',
+                    'nav.teaching': 'Teaching',
+                    'nav.exhibitions': 'Exhibitions',
+                    'nav.contact': 'Contact',
+                    'menu.open': 'Open menu',
+                    'menu.close': 'Close menu',
+                    'lang.label': 'Language',
+                    'hero.eyebrow': 'Artist & Art Teacher · Leipzig',
+                    'hero.lead': 'Freelance artist and art teacher in Leipzig. Painting in oil, acrylic, watercolour and gouache – and art lessons that give children and young people room for their own ideas.',
+                    'hero.cta1': 'View works',
+                    'hero.cta2': 'Discover lessons',
+                    'hero.imgAlt': 'Portrait of Ekaterina Shangina',
+                    'works.eyebrow': 'Painting',
+                    'works.title': 'Painting series',
+                    'works.sub': '“Simply about the essential”',
+                    'works.p1': 'In this series I wanted to convey a feeling of calm, safety and shelter – exactly that inner peace for which the soul longs so deeply.',
+                    'works.p2': 'The simple forms conceal the monumental presence of invisible forces that accompany us every day. And prayers are woven into the motifs like birds: light and unstoppable, they rise upward and remind us that turning towards the higher is not a silence of emptiness, but a living, sincere encounter in conversation.',
+                    'works.galleryAlt': "Painting from a series by Ekaterina Shangina",
+                    'about.imgAlt': 'Ekaterina Shangina painting en plein air in nature',
+                    'about.figcaption': 'Painting en plein air just outside Leipzig',
+                    'about.eyebrow': 'About me',
+                    'about.title': 'A little<br><em>about me</em>',
+                    'about.quote': '“When you don’t know what to do next – draw!”',
+                    'about.p1': 'That is exactly what helped me – and still helps me today – to deal with difficulties.',
+                    'about.p2': "Since 2018 I have taken part every year in Leipzig's Night of Art and in charity events; a large part of my paintings is held in private collections. I paint in oil, acrylic, watercolour, gouache and graphic media, and practise plein-air painting and sketching from nature.",
+                    'about.p3': 'I discovered and deepened my passion for working with young people from 2021, as a volunteer teacher at the youth association IUVENTUS. Because this work brought me so much joy, in 2024 I decided to turn my artistic expertise and my enthusiasm for teaching into a profession and registered as a self-employed artist and art teacher. Since then I have been teaching my own private groups and online courses with great pleasure.',
+                    'about.fact2018': "First participation in Leipzig's Night of Art",
+                    'about.fact2021': 'Volunteer art teacher at the youth association IUVENTUS',
+                    'about.fact2024': 'Self-employed artist and art teacher',
+                    'about.today': 'Today',
+                    'about.factToday': "Own courses on site and online, member of an association for creative children's work",
+                    'teaching.eyebrow': 'Art lessons',
+                    'teaching.title': 'My Teaching',
+                    'teaching.lead': 'In my drawing lessons I try to introduce the topics to the children in such a way that each child creates their own individual work – without rigid step-by-step instructions, except in those moments when I want to demonstrate a particular technique.',
+                    'teaching.p1': "I have been working as an art teacher since 2021 – first as a volunteer at the youth association IUVENTUS, and since 2024 as a freelancer. I teach my own private groups on site as well as online courses, and I am a member of an association for creative children's work.",
+                    'teaching.p2': 'I also organise art excursions and outdoor events: for example sketching meet-ups in the museum, in the Botanical Garden, plein-air painting, or drawing from nature in the most beautiful places in our city.',
+                    'teaching.students.title': "Students' works",
+                    'teaching.students.desc': 'Created in various workshops and masterclasses.',
+                    'teaching.students.alt': 'Artwork from the art lessons',
+                    'teaching.projects.title': 'Projects & excursions',
+                    'teaching.projects.desc': "Sketching meet-ups, children's exhibitions and working together from nature.",
+                    'teaching.projects.alt': 'Impression of a project or excursion',
+                    'teaching.online.title': 'Online lessons',
+                    'teaching.online.desc': 'Creative together – even outside the studio.',
+                    'teaching.online.alt': 'Impression from the online lessons',
+                    'teaching.pupils.title': 'My students',
+                    'teaching.pupils.desc': 'Insights into our courses in Leipzig.',
+                    'teaching.pupils.alt': 'Pupils in art lessons',
+                    'exhibitions.eyebrow': 'Exhibitions',
+                    'exhibitions.title': 'Exhibitions<br><em>and events</em>',
+                    'exhibitions.ex1.title': 'Charity exhibition “From Heart to Heart”',
+                    'exhibitions.ex1.desc': 'Part of the proceeds from the sale of the paintings is donated to support children with cancer. I have taken part every year since 2018.',
+                    'exhibitions.ex2.title': 'Night of Art, Leipzig',
+                    'exhibitions.ex2.desc': 'The exhibition took place in an old Catholic church in Leipzig. I have taken part in the Night of Art every year since 2018.',
+                    'contact.eyebrow': 'Contact',
+                    'contact.title': 'I look forward<br><em>to hearing from you.</em>',
+                    'contact.note': 'Are you interested in a painting, a course or a collaboration? Feel free to write to me.',
+                    'contact.place': 'Leipzig, Germany',
+                    'contact.email': 'Email',
+                    'footer.sub': 'Artist & Art Teacher · Leipzig',
+                    'footer.navLabel': 'Footer',
+                    'lightbox.dialogLabel': 'Image gallery',
+                    'lightbox.close': 'Close',
+                    'lightbox.prev': 'Previous image',
+                    'lightbox.next': 'Next image',
+                    'lightbox.image': 'Image',
+                    'gallery.altFallback': 'Photo from the gallery',
+                    'gallery.zoom': 'Enlarge image',
+                    'gallery.more': 'Show more images ({n})',
+                    'gallery.error': 'The gallery could not be loaded.'
+                },
+
+                ru: {
+                    'meta.title': 'Екатерина Шангина — художница и преподавательница рисования в Лейпциге',
+                    'meta.description': 'Портфолио Екатерины Шангиной: живопись и уроки рисования для детей и подростков в Лейпциге — очно и онлайн.',
+                    'og.title': 'Екатерина Шангина — художница и преподавательница рисования в Лейпциге',
+                    'og.description': 'Живопись и уроки рисования для детей и подростков в Лейпциге — очно и онлайн.',
+                    'skip': 'Перейти к содержимому',
+                    'brand.ariaLabel': 'Ekaterina Shangina – главная страница',
+                    'brand.sub': 'Художница и преподавательница',
+                    'nav.label': 'Основная навигация',
+                    'nav.works': 'Работы',
+                    'nav.about': 'Обо мне',
+                    'nav.teaching': 'Занятия',
+                    'nav.exhibitions': 'Выставки',
+                    'nav.contact': 'Контакты',
+                    'menu.open': 'Открыть меню',
+                    'menu.close': 'Закрыть меню',
+                    'lang.label': 'Язык',
+                    'hero.eyebrow': 'Художница и преподавательница · Лейпциг',
+                    'hero.lead': 'Художница и преподавательница рисования в Лейпциге. Живопись маслом, акрилом, акварелью и гуашью — и занятия, на которых дети и подростки могут воплощать собственные идеи.',
+                    'hero.cta1': 'Смотреть работы',
+                    'hero.cta2': 'Узнать о занятиях',
+                    'hero.imgAlt': 'Портрет Екатерины Шангиной',
+                    'works.eyebrow': 'Живопись',
+                    'works.title': 'Серия картин',
+                    'works.sub': '«Просто о главном»',
+                    'works.p1': 'В этой серии картин я хотела передать чувство покоя, надёжности и защищённости — тот самый внутренний покой, к которому так стремится душа.',
+                    'works.p2': 'В простых формах скрыто монументальное присутствие невидимых сил, которые сопровождают нас каждый день. А молитвы вплетены в мотивы картин, словно птицы: легко и неудержимо они поднимаются ввысь и напоминают нам, что обращение к высшему — не тишина пустоты, а живая, искренняя встреча в разговоре.',
+                    'works.galleryAlt': 'Картина из серии Екатерины Шангиной',
+                    'about.imgAlt': 'Екатерина Шангина пишет на пленэре на природе',
+                    'about.figcaption': 'Пленэр неподалёку от Лейпцига',
+                    'about.eyebrow': 'Обо мне',
+                    'about.title': 'Немного<br><em>обо мне</em>',
+                    'about.quote': '«Если не знаешь, что делать дальше, — рисуй!»',
+                    'about.p1': 'Именно это помогло мне и помогает до сих пор справляться с трудностями.',
+                    'about.p2': 'С 2018 года я ежегодно участвую в лейпцигской «Ночи искусства» и в благотворительных мероприятиях; значительная часть моих картин находится в частных коллекциях. Я работаю маслом, акрилом, акварелью, гуашью и графическими материалами, пишу на пленэре и рисую с натуры.',
+                    'about.p3': 'Любовь к работе с детьми и молодёжью я открыла и развила с 2021 года как волонтёр-преподаватель в молодёжном объединении IUVENTUS. Это занятие приносило мне столько радости, что в 2024 году я решила сделать свой художественный опыт и педагогическое увлечение профессией и зарегистрировалась как самозанятая художница и преподавательница. С тех пор я с большим удовольствием веду собственные частные группы и онлайн-курсы.',
+                    'about.fact2018': 'Первое участие в «Ночи искусства» в Лейпциге',
+                    'about.fact2021': 'Волонтёр-преподаватель рисования в молодёжном объединении IUVENTUS',
+                    'about.fact2024': 'Самозанятая художница и преподавательница',
+                    'about.today': 'Сегодня',
+                    'about.factToday': 'Собственные курсы очно и онлайн, член объединения по развитию детского творчества',
+                    'teaching.eyebrow': 'Уроки рисования',
+                    'teaching.title': 'Мои занятия',
+                    'teaching.lead': 'На уроках рисования я стараюсь подавать детям темы так, чтобы каждый ребёнок создавал собственную, неповторимую работу — без жёстких пошаговых инструкций, кроме тех моментов, когда хочу показать определённую технику.',
+                    'teaching.p1': 'Я преподаю рисование с 2021 года — сначала как волонтёр в молодёжном объединении IUVENTUS, а с 2024 года как фрилансер. Веду собственные частные группы очно и онлайн-курсы, состою в объединении по развитию детского творчества.',
+                    'teaching.p2': 'Кроме того, я организую художественные экскурсии и выезды на природу: например, встречи по скетчингу в музее, в Ботаническом саду, пленэр или рисование с натуры в самых красивых местах нашего города.',
+                    'teaching.students.title': 'Работы учеников',
+                    'teaching.students.desc': 'Созданы в рамках различных воркшопов и мастер-классов.',
+                    'teaching.students.alt': 'Работа с урока рисования',
+                    'teaching.projects.title': 'Проекты и экскурсии',
+                    'teaching.projects.desc': 'Встречи по скетчингу, детские выставки и совместная работа на природе.',
+                    'teaching.projects.alt': 'Впечатление от проекта или экскурсии',
+                    'teaching.online.title': 'Онлайн-занятия',
+                    'teaching.online.desc': 'Творим вместе — даже за пределами мастерской.',
+                    'teaching.online.alt': 'Впечатление от онлайн-занятий',
+                    'teaching.pupils.title': 'Мои ученики',
+                    'teaching.pupils.desc': 'Взгляд на наши занятия в Лейпциге.',
+                    'teaching.pupils.alt': 'Ученики на занятиях рисованием',
+                    'exhibitions.eyebrow': 'Выставки',
+                    'exhibitions.title': 'Выставки<br><em>и мероприятия</em>',
+                    'exhibitions.ex1.title': 'Благотворительная выставка «От сердца к сердцу»',
+                    'exhibitions.ex1.desc': 'Часть выручки от продажи картин передаётся в поддержку детей с онкологическими заболеваниями. Я участвую ежегодно с 2018 года.',
+                    'exhibitions.ex2.title': 'Ночь искусства, Лейпциг',
+                    'exhibitions.ex2.desc': 'Выставка проходила в старой католической церкви в Лейпциге. Я участвую в «Ночи искусства» каждый год с 2018 года.',
+                    'contact.eyebrow': 'Контакты',
+                    'contact.title': 'Буду рада<br><em>вашему сообщению.</em>',
+                    'contact.note': 'Вас интересует картина, занятие или сотрудничество? Напишите мне.',
+                    'contact.place': 'Лейпциг, Германия',
+                    'contact.email': 'Эл. почта',
+                    'footer.sub': 'Художница и преподавательница · Лейпциг',
+                    'footer.navLabel': 'Нижнее меню',
+                    'lightbox.dialogLabel': 'Галерея изображений',
+                    'lightbox.close': 'Закрыть',
+                    'lightbox.prev': 'Предыдущее изображение',
+                    'lightbox.next': 'Следующее изображение',
+                    'lightbox.image': 'Изображение',
+                    'gallery.altFallback': 'Фотография из галереи',
+                    'gallery.zoom': 'Увеличить изображение',
+                    'gallery.more': 'Показать ещё ({n})',
+                    'gallery.error': 'Не удалось загрузить галерею.'
+                }
+            };
+
+            const langButtons = Array.from(document.querySelectorAll('[data-lang-option]'));
+            let currentLang = 'de';
+
+            const tr = (key) => {
+                const dict = I18N[currentLang] || I18N.de;
+                if (dict[key] != null) return dict[key];
+                return I18N.de[key] != null ? I18N.de[key] : '';
+            };
+
+            const applyTranslations = () => {
+                document.documentElement.lang = currentLang;
+
+                document.querySelectorAll('[data-i18n]').forEach((el) => {
+                    const value = tr(el.dataset.i18n);
+                    if (value) el.innerHTML = value;
+                });
+
+                document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+                    el.setAttribute('aria-label', tr(el.dataset.i18nAriaLabel));
+                });
+
+                document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+                    el.setAttribute('alt', tr(el.dataset.i18nAlt));
+                });
+
+                document.title = tr('meta.title');
+
+                const setMeta = (id, key) => {
+                    const el = document.getElementById(id);
+                    if (el) el.setAttribute('content', tr(key));
+                };
+                setMeta('metaDescription', 'meta.description');
+                setMeta('ogTitle', 'og.title');
+                setMeta('ogDescription', 'og.description');
+
+                const open = header.classList.contains('is-open');
+                menuToggle.setAttribute('aria-label', tr(open ? 'menu.close' : 'menu.open'));
+
+                langButtons.forEach((btn) => {
+                    btn.setAttribute('aria-pressed', String(btn.dataset.langOption === currentLang));
+                });
+            };
+
+            const setLanguage = (lang, persist = true) => {
+                if (!I18N[lang]) return;
+                currentLang = lang;
+
+                if (persist) {
+                    try { localStorage.setItem(LANG_KEY, lang); } catch (error) { /* storage unavailable */ }
+                }
+
+                applyTranslations();
+                refreshGalleries();
+            };
+
             /* ---------- Mobile menu ---------- */
             const setMenu = (open) => {
                 header.classList.toggle('is-open', open);
                 menuToggle.setAttribute('aria-expanded', String(open));
-                menuToggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+                menuToggle.setAttribute('aria-label', tr(open ? 'menu.close' : 'menu.open'));
                 document.body.classList.toggle('no-scroll', open);
             };
 
@@ -1282,7 +1640,7 @@
                 if (!item) return;
 
                 lbImg.src = item.src;
-                lbImg.alt = item.alt || item.caption || 'Bild';
+                lbImg.alt = item.alt || item.caption || tr('lightbox.image');
                 lbCaption.textContent = item.caption || '';
                 lbCaption.hidden = !item.caption;
                 lbCounter.textContent = `${lbIndex + 1} / ${lbItems.length}`;
@@ -1385,7 +1743,14 @@
             const buildGallery = (gallery, files) => {
                 const folder = gallery.getAttribute('folder');
                 const showCaption = gallery.hasAttribute('show-caption');
-                const altFallback = gallery.getAttribute('data-alt') || 'Foto aus der Galerie';
+                const altKey = gallery.getAttribute('data-alt-key');
+                const altFallback = altKey
+                    ? tr(altKey)
+                    : (gallery.getAttribute('data-alt') || tr('gallery.altFallback'));
+
+                /* Drop the "show more" control from a previous render (language switch). */
+                const previousMore = gallery.nextElementSibling;
+                if (previousMore && previousMore.classList.contains('gallery-more')) previousMore.remove();
 
                 gallery.dataset.count = String(files.length);
                 gallery.innerHTML = '';
@@ -1398,7 +1763,7 @@
                     item.type = 'button';
                     item.className = 'gallery-item';
                     if (showCaption && label) item.dataset.caption = label;
-                    item.setAttribute('aria-label', showCaption && label ? `Bild vergrößern: ${label}` : 'Bild vergrößern');
+                    item.setAttribute('aria-label', showCaption && label ? `${tr('gallery.zoom')}: ${label}` : tr('gallery.zoom'));
 
                     const media = document.createElement('span');
                     media.className = 'gallery-item__media';
@@ -1449,7 +1814,7 @@
                     button.className = 'btn-more';
 
                     const renderButton = () => {
-                        button.textContent = `Weitere Bilder anzeigen (${items.length - visible})`;
+                        button.textContent = tr('gallery.more').replace('{n}', String(items.length - visible));
                     };
                     renderButton();
 
@@ -1486,6 +1851,19 @@
                 });
             };
 
+            /* Remember loaded galleries so a language switch can rebuild them. */
+            const galleryFiles = new Map();
+
+            const refreshGalleries = () => {
+                if (!galleryFiles.size) return;
+                if (lightbox.classList.contains('is-open')) closeLightbox();
+
+                galleryFiles.forEach((files, gallery) => {
+                    buildGallery(gallery, files);
+                    wireLightbox(gallery);
+                });
+            };
+
             const loadGalleries = async () => {
                 const galleries = Array.from(document.querySelectorAll('.gallery[folder]'));
 
@@ -1500,14 +1878,38 @@
                         if (!Array.isArray(files)) throw new Error('Ungültiges JSON-Format');
 
                         const validFiles = files.filter((file) => typeof file === 'string');
+                        galleryFiles.set(gallery, validFiles);
                         buildGallery(gallery, validFiles);
                         wireLightbox(gallery);
                     } catch (error) {
                         console.error(`Galerie „${folder}“ konnte nicht geladen werden:`, error);
-                        gallery.innerHTML = '<p class="gallery-error">Die Galerie konnte nicht geladen werden.</p>';
+
+                        const errorEl = document.createElement('p');
+                        errorEl.className = 'gallery-error';
+                        errorEl.textContent = tr('gallery.error');
+                        gallery.innerHTML = '';
+                        gallery.appendChild(errorEl);
                     }
                 }));
             };
+
+            /* ---------- Language switcher ---------- */
+            langButtons.forEach((btn) => {
+                btn.addEventListener('click', () => setLanguage(btn.dataset.langOption));
+            });
+
+            const initialLang = (() => {
+                try {
+                    const saved = localStorage.getItem(LANG_KEY);
+                    if (saved && I18N[saved]) return saved;
+                } catch (error) { /* storage unavailable */ }
+
+                const preferred = (navigator.languages && navigator.languages[0]) || navigator.language || 'de';
+                const short = String(preferred).slice(0, 2).toLowerCase();
+                return I18N[short] ? short : 'de';
+            })();
+
+            setLanguage(initialLang, false);
 
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', loadGalleries);
